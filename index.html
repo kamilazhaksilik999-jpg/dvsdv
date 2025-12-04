@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamila Zhaksilik - Personal Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563EB">
+    <meta name="description" content="Personal profile website showcasing skills, projects, and professional information">
+    <meta name="keywords" content="profile, portfolio, developer, skills, resume">
+    <meta name="author" content="Kamila Zhaksilik">
+    <meta property="og:title" content="Kamila Zhaksilik - Personal Profile">
+    <meta property="og:description" content="Passionate developer skilled in Java, HTML, CSS, and Python">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://i.pinimg.com/736x/bd/81/eb/bd81ebec260db5b5cdb38e7c506d2ba1.jpg">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="nav-actions">
+                    <button id="editProfileBtn" class="btn-secondary">
+                        <i class="fas fa-edit"></i>
+                        Edit Profile
+                    </button>
+                    <button id="downloadResumeBtn" class="btn-primary">
+                        <i class="fas fa-download"></i>
+                        Download Resume
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Profile Card -->
+            <div class="profile-card">
+                <div class="profile-image">
+                    <img id="profilePhoto" src="https://i.pinimg.com/736x/bd/81/eb/bd81ebec260db5b5cdb38e7c506d2ba1.jpg" alt="Profile Photo" />
+                    <button id="changePhotoBtn" class="photo-upload-btn">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                </div>
+                
+                <div class="profile-info">
+                    <h1 id="profileName" class="display">Kamila Zhaksilik</h1>
+                    <p id="profileBio" class="body-lg">
+                        Passionate developer skilled in Java, HTML, CSS, and Python. I love creating innovative solutions and learning new technologies.
+                    </p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span id="profileEmail">kamila.zhaksilik@example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span id="profilePhone">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="profileLocation">Kazakhstan</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <a id="githubLink" href="https://github.com/kamilazhaksilik999-jpg" target="_blank" rel="noopener">
+                                @kamilazhaksilik999-jpg
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="skills-section">
+                <h2 class="h2">Skills</h2>
+                <div id="skillsList" class="skills-grid">
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">Python</span>
+                </div>
+            </div>
+
+            <!-- GitHub Section -->
+            <div class="github-section">
+                <h2 class="h2">GitHub Projects</h2>
+                <div class="github-info">
+                    <i class="fab fa-github github-icon"></i>
+                    <div>
+                        <p class="body-md">
+                            Check out my projects on 
+                            <a href="https://github.com/kamilazhaksilik999-jpg" target="_blank" rel="noopener" class="github-link">
+                                GitHub
+                            </a>
+                        </p>
+                        <p class="small text-muted">
+                            I maintain several repositories with Java, Python, and web development projects.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resume Section -->
+            <div class="resume-section">
+                <h2 class="h2">Resume</h2>
+                <div class="resume-info">
+                    <i class="fas fa-file-pdf resume-icon"></i>
+                    <div>
+                        <p class="body-md">Professional resume with detailed experience and projects</p>
+                        <div class="resume-actions">
+                            <button id="downloadResumeBtn2" class="btn-primary">
+                                <i class="fas fa-download"></i>
+                                Download PDF
+                            </button>
+                            <button id="updateResumeBtn" class="btn-secondary">
+                                <i class="fas fa-upload"></i>
+                                Update Resume
+                            </button>
+                            <input type="file" id="resumeInput" accept=".pdf" style="display: none;">
+                        </div>
+                        <p id="resumeStatus" class="small text-muted">No resume uploaded yet</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <h2 class="h2">Profile Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-eye stat-icon"></i>
+                    <div class="stat-value" id="profileViews">0</div>
+                    <div class="stat-label">Profile Views</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-code stat-icon"></i>
+                    <div class="stat-value" id="skillsCount">4</div>
+                    <div class="stat-label">Skills</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock stat-icon"></i>
+                    <div class="stat-value" id="lastUpdated">Just now</div>
+                    <div class="stat-label">Last Updated</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle stat-icon"></i>
+                    <div class="stat-value" id="profileComplete">90%</div>
+                    <div class="stat-label">Profile Complete</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="h2">Edit Profile</h2>
+                <button id="closeModalBtn" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="profileForm" class="profile-form">
+                <div class="form-group">
+                    <label for="nameInput">Name *</label>
+                    <input type="text" id="nameInput" name="name" required>
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="bioInput">Bio *</label>
+                    <textarea id="bioInput" name="bio" rows="4" required></textarea>
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailInput">Email</label>
+                    <input type="email" id="emailInput" name="email">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneInput">Phone</label>
+                    <input type="tel" id="phoneInput" name="phone">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="locationInput">Location</label>
+                    <input type="text" id="locationInput" name="location">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="githubInput">GitHub URL</label>
+                    <input type="url" id="githubInput" name="githubUrl">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Skills *</label>
+                    <div class="skills-input-container">
+                        <input type="text" id="skillInput" placeholder="Add a skill and press Enter">
+                        <div id="skillsContainer" class="skills-container">
+                            <!-- Skills will be added here dynamically -->
+                        </div>
+                    </div>
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script-standalone.js"></script>
+</body>
+</html>
